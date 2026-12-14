@@ -309,7 +309,7 @@ M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">�
 <!-- ======================= PAGE 4 ======================= -->
 <div class="page">
 <div class="hd"><div class="pn">4</div><div class="ttl"><b>Examen de TP (TP1-4 = 17 pts) · formes, réglages, interprétation</b>
-<div class="ix"><span class="tpb">T0 Formes</span><span class="tpb">T1 KPPV</span><span class="tpb">T2 ACP</span><span class="tpb">T3 ROC, densités</span><span class="tpb">T4 Arbres</span><span class="tpb">T5 Biais/var</span><span class="tpb">T6 SVM</span><span class="tpb">T7 Réponses d'annales</span></div></div></div>
+<div class="ix"><span class="tpb">T0 Formes</span><span class="tpb">T1 KPPV</span><span class="tpb">T2 ACP</span><span class="tpb">T3 ROC, densités</span><span class="tpb">T4 Arbres</span><span class="tpb">T5 Biais/var</span><span class="tpb">T6 SVM</span><span class="tpb">→ Renvois</span><span class="tpb">CR Report</span><span class="tpb">T3+ Ton TP3</span></div></div></div>
 <div class="cols">
 
 <div class="b tp"><h3><i>T0</i>Formes (lignes = exemples)</h3><div>
@@ -372,15 +372,20 @@ M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">�
 <p>+ (2,1 ; 2,5) label +1 : encore séparable, marge 1,41 → 0,08. + (1,5 ; 2,5) : <b>non séparable</b>, marge dure sans solution. aff_frontiere : f sur une grille, contour 0 et ±1.</p>
 <p>Primal : z de taille n+1 ; prédire = w·x + b, <b>indépendant de N</b>, ∝ n ; même dimension en test.</p></div></div>
 
-<div class="b tp"><h3><i>T7</i>Réponses d'annales, en une ligne</h3><div>
-<ul><li>Marge dure non séparable → <b>aucune solution</b>.</li>
-<li>C = poids de Σξ (marge vs erreurs) ; C = 0 → w = 0.</li>
-<li>Dropout : 0 paramètre en moins, inactif en prédiction.</li>
-<li>Seuil correct : p &gt; seuil ⇒ chair.</li>
-<li>Toutes dims ACP : erreur nulle (train) ; moitié : faible si λ décroissent vite.</li>
-<li>Reconstruire : <code>x1 @ pca.components_ + pca.mean_</code>.</li>
-<li>Axes ROC : x = 1 − spécificité, y = sensibilité.</li>
-<li>Plus d'arbres : pas de sur-apprentissage, coût linéaire.</li></ul></div></div>
+<div class="b tp"><h3><i>→</i>Théorie utile au TP : autres pages</h3><div>
+<p>Précision, rappel, ROC, biais/var → <b>p1 F</b> · ACP, covariance → <b>p1 E</b> · KPPV, nearest mean → <b>p1 G</b> · Entropie, forêt → <b>p1 H</b> · Bayes, Parzen, MV → <b>p1 I-J</b> · SVM, ξ, C, QP → <b>p2 K-M</b></p></div></div>
+
+<div class="b tp"><h3><i>CR</i>classification_report à la main</h3><div>
+<p>C lignes = réel. Classe k : <b>precision</b> = C[k,k]/colonne k ; <b>recall</b> = C[k,k]/ligne k ; <b>f1</b> = 2PR/(P+R) = 2TP/(2TP+FP+FN) ; <b>support</b> = ligne k. <b>accuracy</b> = trace/somme ; <b>macro avg</b> = moyenne simple ; <b>weighted avg</b> = Σ support·mesure / total.</p></div></div>
+
+<div class="b tp"><h3><i>T3+</i>Ton TP3 : code et résultats</h3><div>
+<p><code>norm(m,s).pdf</code> ; <code>multivariate_normal(m, cov).pdf(X)</code> ; <code>np.cov(chair.T)</code> ; <code>linspace(min, max, 20)</code> ; <code>y_pred = p &gt; s</code>.</p>
+<p>26 images train, 4 test ; X_train (4739, 2), X_test (566, 2) ; peau 1246/159, non-peau 3493/407. μ = (104,9 ; 154,6), σ = (9,4 ; 11,8).</p>
+<table><tr><th>Modèle</th><th>sens</th><th>spéc</th><th>acc train</th><th>acc test</th></tr>
+<tr><td>Décorr., seuil moy. 3,7e-4</td><td>.697</td><td>.774</td><td>.754</td><td></td></tr>
+<tr><td>Décorr., EER (seuil 4 : 3,0e-4)</td><td>.730</td><td>.755</td><td>.748</td><td>.746</td></tr>
+<tr><td>2D complète, EER (6,0e-4)</td><td>.800</td><td>.749</td><td>.762</td><td><b>.804</b></td></tr></table>
+<p>Seuil moyen : TP 869, TN 2702, FP 791, FN 377. cov = [89 −97 ; −97 140] : Cb, Cr <b>corrélés</b> → modèle complet meilleur.</p></div></div>
 
 </div></div>
 </body></html>
